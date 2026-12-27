@@ -2,6 +2,7 @@ include { QC_CHECK } from './modules/qc.nf'
 include { BASIC_STATS } from './modules/stats.nf'
 include { INJECT_VAF } from './modules/vaf.nf'
 include { SIMULATE_DEPTH } from './modules/depth.nf'
+include { SUMMARISE_SENSITIVITY } from './modules/summary.nf'
 
 params {
     input_vcf: String = "data/test/sample.vcf"
@@ -16,4 +17,5 @@ workflow {
     INJECT_VAF(vcf_channel.combine(pct_channel))
 
     SIMULATE_DEPTH(INJECT_VAF.out.combine(channel.of(100, 500)))
+    SUMMARISE_SENSITIVITY(SIMULATE_DEPTH.out.collect())
 }
