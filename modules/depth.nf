@@ -1,5 +1,5 @@
 process SIMULATE_DEPTH {
-    container 'python:3.12-slim'
+    container 'python:3.12'
     publishDir "results/depth", mode: 'copy'
 
     input:

@@ -1,0 +1,25 @@
+nextflow_pipeline {
+
+    name "Whole pipeline"
+    script "main.nf"
+
+    test("Gives the expected sensitivity table") {
+
+        when {
+            params {
+                input_vcf = "$projectDir/data/test/sample.vcf"
+                error_rate = 0.005
+            }
+        }
+
+        then {
+            def rows = path("$launchDir/results/summary/sensitivity.tsv").readLines()
+
+            assert workflow.success
+            assert workflow.trace.succeeded().size() == 24
+            assert rows.size() == 15
+            assert rows.contains("0.00\t100\t100\t0.05\t0.00\t0.00\t0.00")
+            assert rows.contains("0.05\t100\t100\t0.97\t0.56\t0.02\t0.00")
+        }
+    }
+}

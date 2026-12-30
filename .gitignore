@@ -11,3 +11,7 @@ data/reference/*.fasta
 # OS/editor junk
 .DS_Store
 *.swp
+
+# nf-test files
+.nf-test/
+.nf-test.log
