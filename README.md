@@ -24,6 +24,17 @@ changes as that mixture ratio shifts.
 ## Tech stack
 Nextflow · Docker · Python · VEP · gnomAD · MITOMAP · HPO · PanelApp
 
+## How to run
+You need Nextflow (I used 26.04.6) and Docker.
+
+    nextflow run main.nf -profile test,docker
+
+The results table is saved as `results/summary/sensitivity.tsv`.
+
+To check that everything still works (needs nf-test, I used 0.9.5):
+
+    nf-test test
+
 ## Progress log
 - [x] Dev environment set up (WSL2, Docker, Java, Nextflow)
 - [x] Pipeline skeleton (QC -> stats)
@@ -34,7 +45,7 @@ Nextflow · Docker · Python · VEP · gnomAD · MITOMAP · HPO · PanelApp
 - [ ] VEP annotation module
 - [ ] Filtering with gnomAD, MITOMAP and ClinVar
 - [ ] HPO and PanelApp prioritisation
-- [ ] nf-test suite
+- [x] Automatic test of the whole pipeline (nf-test)
 - [ ] Final report
 
 ## Design decisions
