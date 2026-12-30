@@ -10,6 +10,6 @@ process SIMULATE_DEPTH {
 
     script:
     """
-    simulate_depth.py $vcf_file $depth 100 42 sim_${vcf_file.baseName}_d${depth}.tsv
+    simulate_depth.py $vcf_file $depth 100 42 sim_${vcf_file.baseName}_d${depth}.tsv ${params.error_rate}
     """
 }
