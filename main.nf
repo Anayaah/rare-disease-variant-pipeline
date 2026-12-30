@@ -13,7 +13,7 @@ workflow {
     QC_CHECK(vcf_channel)
     BASIC_STATS(vcf_channel)
 
-    pct_channel = channel.of(10, 30, 50, 70)
+    pct_channel = channel.of(1, 2, 5, 10, 15, 30)
     INJECT_VAF(vcf_channel.combine(pct_channel))
 
     SIMULATE_DEPTH(INJECT_VAF.out.combine(channel.of(100, 500)))
