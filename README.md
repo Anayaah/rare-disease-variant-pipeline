@@ -26,14 +26,20 @@ Nextflow · Docker · Python · VEP · gnomAD · MITOMAP · HPO · PanelApp
 
 ## Progress log
 - [x] Dev environment set up (WSL2, Docker, Java, Nextflow)
-- [x] Week 1: pipeline skeleton (QC -> stats)
-- [ ] Week 2: VEP annotation module, containerised
-- [ ] Week 3: filtering + heteroplasmy simulation
-- [ ] Week 4: HPO prioritisation, nf-test suite, final report
+- [x] Pipeline skeleton (QC -> stats)
+- [x] Modules, Docker containers and config profiles
+- [x] Heteroplasmy simulation (1 to 30% mutant level)
+- [x] Sequencing depth simulation (100x and 500x) and sensitivity table
+- [ ] False alarm test: healthy sample (0%) with sequencing errors
+- [ ] VEP annotation module
+- [ ] Filtering with gnomAD, MITOMAP and ClinVar
+- [ ] HPO and PanelApp prioritisation
+- [ ] nf-test suite
+- [ ] Final report
 
 ## Design decisions
 - **Baseline sample:** synthetic. A small test VCF now, later a set built from real gnomAD mitochondrial variants. It is clearly labelled as synthetic, because no public patient MELAS file is available.
 - **Truth variant:** m.3243A>G (rCRS / NC_012920.1 coordinates), injected at 1, 2, 5, 10, 15 and 30% allele fraction.
 - **Heteroplasmy simulation:** done at VCF level. I simulated sequencing at 100x and 500x, 100 times for each mutant level, and counted how often the variant was picked up at cut-offs of 2, 5, 10 and 15%. When the cut-off was the same as the true level (2, 5, 10 or 15%), the variant was missed about half the time, even at 500x. This tests the cut-offs, not a variant caller.
 - **Stretch goal:** repeat the titration at read level using real HG002 chrM reads.
-- **Real resources:** gnomAD, ClinVar, MITOMAP, VEP, HPO and PanelApp are used as real annotation sources.
+- **Real resources:** gnomAD, ClinVar, MITOMAP, VEP, HPO and PanelApp are the planned annotation sources.
